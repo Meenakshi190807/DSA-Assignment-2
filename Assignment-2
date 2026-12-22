@@ -1,0 +1,325 @@
+1. Implement a Singly Linked List with Insert & Delete
+Program:
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+Node* head = NULL;
+
+void insert(int value)
+{
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if(head == NULL)
+        head = newNode;
+    else
+    {
+        Node* temp = head;
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+
+void deleteNode(int value)
+{
+    Node* temp = head;
+    Node* prev = NULL;
+
+    while(temp != NULL && temp->data != value)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    if(temp == NULL)
+    {
+        cout << "Element not found\n";
+        return;
+    }
+
+    if(prev == NULL)
+        head = temp->next;
+    else
+        prev->next = temp->next;
+
+    delete temp;
+    cout << "Element deleted\n";
+}
+
+void display()
+{
+    Node* temp = head;
+
+    while(temp != NULL)
+    {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+
+    cout << "Linked List: ";
+    display();
+
+    cout << "\nAfter deleting 20: ";
+    deleteNode(20);
+    display();
+
+    return 0;
+}
+Output:
+Linked List: 10 20 30
+After deleting 20: Element deleted
+10 30
+
+
+
+2. Create a Stack Using Linked List
+Program:
+#include <iostream>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+Node* top = NULL;
+
+void push(int value)
+{
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = top;
+    top = newNode;
+
+    cout << value << " pushed\n";
+}
+
+void pop()
+{
+    if(top == NULL)
+    {
+        cout << "Stack is empty\n";
+        return;
+    }
+
+    Node* temp = top;
+    cout << "Popped: " << top->data << endl;
+
+    top = top->next;
+    delete temp;
+}
+
+void display()
+{
+    Node* temp = top;
+
+    cout << "Stack: ";
+    while(temp != NULL)
+    {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    push(10);
+    push(20);
+    push(30);
+
+    display();
+
+    cout << endl;
+    pop();
+
+    display();
+
+    return 0;
+}
+Output:
+10 pushed
+20 pushed
+30 pushed
+Stack: 30 20 10
+Popped: 30
+Stack: 20 10
+
+
+
+3. Create a Queue Using Array
+Program:
+#include <iostream>
+using namespace std;
+
+#define SIZE 5
+
+int queue[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(int value)
+{
+    if(rear == SIZE - 1)
+    {
+        cout << "Queue is full\n";
+        return;
+    }
+
+    if(front == -1)
+        front = 0;
+
+    queue[++rear] = value;
+    cout << value << " inserted\n";
+}
+
+void dequeue()
+{
+    if(front == -1 || front > rear)
+    {
+        cout << "Queue is empty\n";
+        return;
+    }
+
+    cout << "Deleted: " << queue[front] << endl;
+    front++;
+}
+
+void display()
+{
+    if(front == -1 || front > rear)
+    {
+        cout << "Queue is empty";
+        return;
+    }
+
+    cout << "Queue: ";
+    for(int i = front; i <= rear; i++)
+        cout << queue[i] << " ";
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+
+    cout << endl;
+    dequeue();
+
+    display();
+
+    return 0;
+}
+Output:
+10 inserted
+20 inserted
+30 inserted
+Queue: 10 20 30
+Deleted: 10
+Queue: 20 30
+
+
+
+4. Reverse a Linked List Using Stack Logic
+Program:
+#include <iostream>
+#include <stack>
+using namespace std;
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+Node* head = NULL;
+
+void insert(int value)
+{
+    Node* newNode = new Node();
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if(head == NULL)
+        head = newNode;
+    else
+    {
+        Node* temp = head;
+
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+
+void reverse()
+{
+    stack<int> s;
+    Node* temp = head;
+
+    while(temp != NULL)
+    {
+        s.push(temp->data);
+        temp = temp->next;
+    }
+
+    temp = head;
+
+    while(temp != NULL)
+    {
+        temp->data = s.top();
+        s.pop();
+        temp = temp->next;
+    }
+}
+
+void display()
+{
+    Node* temp = head;
+
+    while(temp != NULL)
+    {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+}
+
+int main()
+{
+    insert(10);
+    insert(20);
+    insert(30);
+    insert(40);
+
+    cout << "Original List: ";
+    display();
+
+    reverse();
+
+    cout << "\nReversed List: ";
+    display();
+
+    return 0;
+}
+Output:
+Original List: 10 20 30 40
+Reversed List: 40 30 20 10
